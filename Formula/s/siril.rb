@@ -1,10 +1,9 @@
 class Siril < Formula
   desc "Astronomical image processing tool"
   homepage "https://www.siril.org"
-  url "https://free-astro.org/download/siril-1.2.6.tar.bz2"
-  sha256 "312f82e78599f796d163a6d1c90589df1ed920b9ff2bb7ab5b808e43872817fa"
+  url "https://free-astro.org/download/siril-1.4.0.tar.bz2"
+  sha256 "439def7c40ad783afb82e87f3c656d85b449c701f67ab0a9b97ca372ea2d73c9"
   license "GPL-3.0-or-later"
-  revision 3
   head "https://gitlab.com/free-astro/siril.git", branch: "master"
 
   livecheck do
@@ -40,6 +39,8 @@ class Siril < Formula
   depends_on "gnuplot"
   depends_on "gsl"
   depends_on "gtk+3"
+  depends_on "gtksourceview4"
+  depends_on "healpix"
   depends_on "jpeg-turbo"
   depends_on "json-glib"
   depends_on "libheif"
@@ -51,6 +52,7 @@ class Siril < Formula
   depends_on "opencv"
   depends_on "pango"
   depends_on "wcslib"
+  depends_on "yyjson"
 
   uses_from_macos "perl" => :build
 
@@ -63,6 +65,7 @@ class Siril < Formula
   def install
     args = %w[
       --force-fallback-for=kplot
+      -DlibXISF=false
     ]
 
     system "meson", "setup", "_build", *args, *std_meson_args
